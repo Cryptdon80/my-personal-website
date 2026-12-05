@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DoNjayy | Web3 &amp; AI Creator</title>
+  <meta name="description" content="I'm DoNjayy — a content creator, AI researcher, Web3 researcher and developer creating useful digital experiences, content and solutions for the next generation of the internet.">
+  <meta property="og:title" content="DoNjayy | Web3 &amp; AI Creator">
+  <meta property="og:description" content="Content creator, AI researcher, Web3 researcher and developer building at the intersection of AI and Web3.">
+  <meta property="og:type" content="website">
+
+  <style>
+    :root {
+      --bg-black: #000000;
+      --bg-navy: #020817;
+      --surface-card: #06152d;
+      --accent: #00d9ff;
+      --accent-alt: #19bfff;
+      --text-primary: #ffffff;
+      --text-muted: #9fb3c8;
+      --text-subtle: #8fa4bb;
+      --border-cyan: rgba(0, 217, 255, 0.22);
+      --border-cyan-strong: rgba(0, 217, 255, 0.5);
+      --container-max: 1160px;
+      --section-px: clamp(18px, 4vw, 40px);
+      --section-py: clamp(48px, 6.5vw, 84px);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-black);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    /* ===== GLOBAL INTERACTIVE EFFECTS ===== */
+
+    button,
+    a {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .ripple {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #00bfff;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(1);
+      animation: rippleEffect 0.6s ease-out forwards;
+      z-index: 9999;
+    }
+
+    @keyframes rippleEffect {
+      from {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+      to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(7);
+      }
+    }
+
+    /* ===== HEADER & NAVIGATION ===== */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.92);
+      border-bottom: 1px solid rgba(0, 217, 255, 0.18);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 14px var(--section-px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .brand-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 14px rgba(0, 217, 255, 0.42);
+      background: linear-gradient(135deg, #061b3d, #003b73);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .brand-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--accent-alt);
+      white-space: nowrap;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(14px, 1.6vw, 24px);
+      min-width: 0;
+    }
+
+    .main-nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 6px 2px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .main-nav a:hover {
+      color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: none;
+    }
+
+    .nav-hire {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 10px 18px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .nav-hire:hover {
+      background: var(--accent);
+      color: #000000;
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 0 24px rgba(0, 217, 255, 0.4);
+    }
+
+    .nav-hire:active {
+      transform: scale(0.95);
+    }
+
+    /* ===== HERO ===== */
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(46px, 6.5vh, 84px) var(--section-px) clamp(38px, 5vh, 64px);
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(0, 140, 255, 0.14), transparent 38%),
+        radial-gradient(circle at 15% 70%, rgba(0, 80, 255, 0.08), transparent 34%),
+        var(--bg-black);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      top: -180px;
+      right: -120px;
+      background: rgba(0, 120, 255, 0.15);
+      filter: blur(100px);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      bottom: -160px;
+      left: -100px;
+      background: rgba(0, 217, 255, 0.1);
+      filter: blur(100px);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      width: fit-content;
+      margin: 0 auto;
+      padding: 8px 16px;
+      border: 1px solid rgba(0, 217, 255, 0.28);
+      border-radius: 999px;
+      background: rgba(0, 217, 255, 0.05);
+      color: #8edfff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      box-shadow: 0 0 20px rgba(0, 217, 255, 0.06), inset 0 0 15px rgba(0, 217, 255, 0.025);
+    }
+
+    .hero h1 {
+      max-width: 860px;
+      margin: clamp(18px, 2.5vh, 26px) auto clamp(14px, 2vh, 18px);
+      font-size: clamp(34px, 4.3vw, 62px);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto;
+      color: #91a5ba;
+      font-size: clamp(15px, 1.2vw, 17.5px);
+      line-height: 1.68;
+    }
+
+    .buttons {
+      margin-top: clamp(24px, 3.2vh, 34px);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .hero .btn:first-child {
+      background: var(--accent);
+      color: #000000;
+      border-color: var(--accent);
+      font-weight: 800;
+    }
+
+    .hero .btn:first-child:hover {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #000000;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      background: var(--accent);
+      color: #00111f;
+      box-shadow: 0 0 24px rgba(0, 217, 255, 0.42);
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ===== TECH MARQUEE ===== */
+
+    .tech-marquee {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1200px;
+      margin: clamp(34px, 4.8vh, 52px) auto 0;
+      overflow: hidden;
+      padding: 18px 0;
+      background: radial-gradient(ellipse at center, rgba(0, 140, 255, 0.1), rgba(0, 0, 0, 0) 65%);
+      border-top: 1px solid rgba(0, 217, 255, 0.12);
+      border-bottom: 1px solid rgba(0, 217, 255, 0.12);
+      mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    }
+
+    .tech-marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 42px;
+      animation: techMarquee 26s linear infinite;
+    }
+
+    .tech-marquee:hover .tech-marquee-track {
+      animation-play-state: paused;
+    }
+
+    .tech-marquee span {
+      color: #7894ad;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      transition: color 0.2s ease, text-shadow 0.2s ease;
+    }
+
+    .tech-marquee span:hover {
+      color: var(--accent);
+      text-shadow: 0 0 15px rgba(0, 217, 255, 0.7);
+    }
+
+    @keyframes techMarquee {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ===== SHARED SECTION & CONTAINER LAYOUT ===== */
+
+    section {
+      width: 100%;
+      padding: var(--section-py) var(--section-px);
+      background: var(--bg-black);
+    }
+
+    .section-inner {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .section-heading {
+      margin-bottom: clamp(26px, 3.2vw, 38px);
+    }
+
+    .section-heading h2,
+    .about-card h2,
+    .skills-card h2,
+    .contact-card h2 {
+      margin: 6px 0 14px;
+      font-size: clamp(28px, 3.2vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+    }
+
+    .section-heading h2 span,
+    .about-card h2 span,
+    .skills-card h2 span {
+      color: var(--accent);
+    }
+
+    .section-heading p {
+      max-width: 620px;
+      margin: 0;
+      color: var(--text-subtle);
+      font-size: clamp(14.5px, 1.15vw, 16.5px);
+      line-height: 1.68;
+    }
+
+    .card {
+      background: #071426;
+      border: 1px solid #12304d;
+      border-radius: 22px;
+      padding: clamp(24px, 3.2vw, 38px);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent-alt);
+    }
+
+    /* ===== ABOUT & SKILLS ===== */
+
+    #about .section-inner {
+      display: grid;
+      gap: 24px;
+    }
+
+    .about-card {
+      background: linear-gradient(120deg, #061b3d 0%, #03132b 55%, #000000 100%);
+      border-color: rgba(0, 217, 255, 0.25);
+      box-shadow: 0 20px 60px rgba(0, 70, 180, 0.12);
+    }
+
+    .about-card:hover,
+    .skills-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 40px rgba(0, 191, 255, 0.14);
+    }
+
+    .about-card p {
+      max-width: 72ch;
+      color: var(--text-muted);
+      font-size: clamp(15px, 1.1vw, 16.5px);
+      line-height: 1.72;
+      margin: 0 0 14px;
+    }
+
+    .about-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .skills-card {
+      background: #000000;
+      border-color: rgba(0, 217, 255, 0.22);
+    }
+
+    .skills-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .skill-item {
+      padding: 20px 22px;
+      border: 1px solid rgba(0, 217, 255, 0.18);
+      border-radius: 16px;
+      background: var(--surface-card);
+      transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .skill-item:hover {
+      transform: translateY(-4px);
+      background: #08244a;
+      border-color: var(--accent);
+      box-shadow: 0 10px 30px rgba(0, 217, 255, 0.14);
+    }
+
+    .skill-item strong {
+      display: block;
+      font-size: 17px;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .skill-item p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    /* ===== SERVICES ===== */
+
+    #services {
+      background: linear-gradient(110deg, #006ee6 0%, #0049ad 45%, #001c4a 100%);
+    }
+
+    #services .section-label {
+      color: #bfeeff;
+    }
+
+    #services .section-heading h2,
+    #services .section-heading p {
+      color: #ffffff;
+    }
+
+    #services .section-heading p {
+      opacity: 0.9;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .service-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 215px;
+      padding: clamp(24px, 2.6vw, 32px);
+      border: 1px solid rgba(0, 217, 255, 0.35);
+      border-radius: 22px;
+      background: var(--bg-navy);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .service-item:hover {
+      transform: translateY(-6px);
+      background: #061a36;
+      border-color: var(--accent);
+      box-shadow: 0 20px 45px rgba(0, 217, 255, 0.16);
+    }
+
+    .service-number {
+      display: block;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 28px;
+    }
+
+    .service-item h3 {
+      margin: 0 0 10px;
+      font-size: clamp(20px, 1.8vw, 23px);
+      line-height: 1.25;
+    }
+
+    .service-item p {
+      margin: 0;
+      color: #91a4b8;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .service-arrow {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(0, 217, 255, 0.28);
+      border-radius: 50%;
+      color: var(--accent);
+      font-size: 18px;
+      transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .service-item:hover .service-arrow {
+      transform: translate(3px, -3px);
+      background: var(--accent);
+      color: var(--bg-navy);
+    }
+
+    /* ===== CRYPTO MARKET ===== */
+
+    #crypto {
+      background: var(--bg-black);
+    }
+
+    .crypto-card-section {
+      width: 100%;
+      overflow: hidden;
+      padding: clamp(24px, 3.2vw, 38px);
+      border-radius: 24px;
+      background: linear-gradient(135deg, #061a3a, var(--bg-navy) 55%, var(--bg-black));
+      border: 1px solid rgba(0, 212, 255, 0.32);
+      box-shadow: 0 0 35px rgba(0, 170, 255, 0.12);
+    }
+
+    .crypto-card-section:hover {
+      transform: none;
+    }
+
+    .crypto-heading {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .crypto-heading span {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .crypto-heading h2 {
+      margin: 8px 0 10px;
+      font-size: clamp(26px, 2.8vw, 36px);
+      color: #ffffff;
+    }
+
+    .crypto-heading p {
+      margin: 0;
+      color: #b9c7dd;
+      font-size: 15px;
+    }
+
+    /* 6-track bento grid on desktop/laptop so 5 coins align 3 + 2 cleanly with zero orphan gaps */
+    .crypto-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 16px;
+      width: 100%;
+    }
+
+    .crypto-coin {
+      grid-column: span 2;
+      min-width: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      border: 1px solid rgba(0, 191, 255, 0.22);
+      background: linear-gradient(135deg, var(--bg-navy), #061b31);
+      box-shadow: 0 0 25px rgba(0, 120, 255, 0.1);
+      color: #ffffff;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .crypto-coin:nth-child(4),
+    .crypto-coin:nth-child(5) {
+      grid-column: span 3;
+    }
+
+    .crypto-coin:hover {
+      transform: translateY(-4px);
+      border-color: #00bfff;
+      box-shadow: 0 0 25px rgba(0, 191, 255, 0.2);
+    }
+
+    .coin-symbol {
+      flex: 0 0 48px;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 0 14px rgba(0, 217, 255, 0.22);
+      overflow: hidden;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .coin-symbol img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      display: block;
+      border-radius: 50%;
+    }
+
+    .coin-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .coin-info h3 {
+      margin: 0;
+      font-size: 17px;
+      color: #ffffff;
+    }
+
+    .coin-info p {
+      margin: 3px 0 0;
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .coin-price {
+      text-align: right;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .coin-price strong {
+      display: block;
+      color: #ffffff;
+      font-size: 17px;
+    }
+
+    .coin-price span {
+      display: block;
+      margin-top: 4px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #00d084;
+    }
+
+    .crypto-chart {
+      width: 100%;
+      margin-top: 24px;
+      padding: clamp(18px, 2.4vw, 24px);
+      background: linear-gradient(135deg, var(--bg-navy), #061b31);
+      border: 1px solid rgba(0, 217, 255, 0.24);
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(0, 120, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .chart-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .chart-top span:first-child {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .chart-top h3 {
+      margin: 4px 0 0;
+      color: #ffffff;
+      font-size: 20px;
+    }
+
+    .live-dot {
+      color: #00ff9d;
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    #btc-chart {
+      width: 100%;
+      height: clamp(180px, 22vw, 230px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.25);
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    #btc-chart svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .crypto-credit {
+      margin: 18px 0 0;
+      text-align: center;
+      color: #8291aa;
+      font-size: 12.5px;
+    }
+
+    .crypto-credit a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .crypto-credit a:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== PORTFOLIO CAROUSEL ===== */
+
+    #portfolio {
+      background:
+        radial-gradient(circle at 50% 20%, rgba(0, 90, 255, 0.1), transparent 38%),
+        var(--bg-black);
+    }
+
+    .portfolio-carousel {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 64px;
+    }
+
+    .portfolio-track {
+      position: relative;
+      display: grid;
+      width: 100%;
+    }
+
+    .portfolio-slide {
+      grid-area: 1 / 1;
+      width: 100%;
+      opacity: 0;
+      transform: translateX(60px) scale(0.92);
+      z-index: 1;
+      pointer-events: none;
+      transition: transform 0.5s ease, opacity 0.5s ease;
+    }
+
+    .portfolio-slide.active {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      z-index: 3;
+      pointer-events: auto;
+    }
+
+    .portfolio-slide.previous {
+      opacity: 0.35;
+      transform: translateX(-50px) scale(0.93);
+      z-index: 2;
+    }
+
+    .portfolio-slide .work-item {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(0, 217, 255, 0.3);
+      border-radius: 24px;
+      background: linear-gradient(145deg, #061a35, var(--bg-navy) 65%, var(--bg-black));
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .portfolio-slide .work-image {
+      position: relative;
+      width: 100%;
+      height: clamp(220px, 32vh, 330px);
+      overflow: hidden;
+      background: linear-gradient(135deg, #030e1e 0%, #071e3d 50%, #020817 100%);
+      border-bottom: 1px solid rgba(0, 217, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portfolio-slide .work-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .work-image-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 24px;
+      text-align: center;
+      color: var(--accent);
+    }
+
+    .work-image.is-missing img {
+      display: none;
+    }
+
+    .work-image.is-missing .work-image-fallback {
+      display: flex;
+    }
+
+    .work-image-fallback strong {
+      font-size: clamp(18px, 2vw, 24px);
+      letter-spacing: 0.04em;
+      color: #ffffff;
+    }
+
+    .work-image-fallback span {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      color: var(--accent);
+    }
+
+    .portfolio-slide .work-content {
+      padding: clamp(22px, 2.8vw, 32px);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .portfolio-slide .work-number {
+      display: block;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .portfolio-slide .work-item h3 {
+      font-size: clamp(21px, 2.2vw, 27px);
+      line-height: 1.22;
+      margin: 0 0 12px;
+      color: #ffffff;
+    }
+
+    .portfolio-slide .work-item p {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.68;
+      margin: 0 0 20px;
+    }
+
+    .portfolio-slide .work-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .portfolio-slide .work-tags span {
+      padding: 7px 12px;
+      border: 1px solid rgba(0, 217, 255, 0.26);
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+    }
+
+    .work-link {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      margin-top: 20px;
+      padding: 11px 20px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      background: rgba(0, 217, 255, 0.08);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-decoration: none;
+    }
+
+    .work-link:hover {
+      background: var(--accent);
+      color: var(--bg-navy);
+      transform: translateY(-2px);
+      box-shadow: 0 0 22px rgba(0, 217, 255, 0.4);
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 217, 255, 0.48);
+      background: rgba(2, 8, 23, 0.92);
+      color: var(--accent);
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-arrow:hover {
+      background: var(--accent);
+      color: var(--bg-navy);
+      transform: translateY(-50%) scale(1.06);
+      box-shadow: 0 0 24px rgba(0, 217, 255, 0.45);
+    }
+
+    .carousel-arrow:active {
+      transform: translateY(-50%) scale(0.94);
+    }
+
+    .carousel-prev {
+      left: 0;
+    }
+
+    .carousel-next {
+      right: 0;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border: 1px solid rgba(0, 217, 255, 0.45);
+      border-radius: 999px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .carousel-dot.active {
+      width: 28px;
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 12px rgba(0, 217, 255, 0.5);
+    }
+
+    /* ===== GUIDES ===== */
+
+    #guides {
+      background: var(--bg-black);
+    }
+
+    .guides-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .guide-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 56px 1fr 44px;
+      align-items: center;
+      gap: 20px;
+      padding: 24px 26px;
+      width: 100%;
+      background: #030b18;
+      border: 1px solid rgba(0, 217, 255, 0.14);
+      border-radius: 18px;
+      transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, padding-left 0.25s ease;
+    }
+
+    .guide-item:hover {
+      padding-left: 32px;
+      background: #071b36;
+      border-color: rgba(0, 217, 255, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .guide-number {
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .guide-category {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .guide-item h3 {
+      margin: 6px 0;
+      font-size: clamp(18px, 1.8vw, 22px);
+      color: #ffffff;
+    }
+
+    .guide-item p {
+      margin: 0;
+      color: var(--text-subtle);
+      font-size: 14.5px;
+      line-height: 1.62;
+    }
+
+    .guide-arrow {
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(0, 217, 255, 0.25);
+      border-radius: 50%;
+      color: var(--accent);
+      font-size: 18px;
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .guide-item:hover .guide-arrow {
+      transform: translate(3px, -3px);
+      background: var(--accent);
+      color: var(--bg-navy);
+    }
+
+    /* ===== CONTACT ===== */
+
+    #contact {
+      background: linear-gradient(110deg, #007cff, #0054c7 45%, #00265f 100%);
+      text-align: center;
+    }
+
+    .contact-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+
+    #contact .section-label {
+      color: #bfeeff;
+    }
+
+    .contact-card p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: clamp(15px, 1.2vw, 17px);
+      line-height: 1.68;
+      margin: 0 0 28px;
+    }
+
+    #contact .btn {
+      background: #000000;
+      border-color: #000000;
+      color: #ffffff;
+      padding: 14px 28px;
+    }
+
+    #contact .btn:hover {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #006ee6;
+    }
+
+    /* ===== FOOTER & SOCIAL LINKS ===== */
+
+    footer {
+      text-align: center;
+      padding: 34px var(--section-px) 38px;
+      background: var(--bg-black);
+      border-top: 1px solid rgba(0, 217, 255, 0.18);
+      color: #8ca3bb;
+      font-size: 14px;
+    }
+
+    .footer-copy {
+      margin: 0;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      margin: 20px 0 0;
+    }
+
+    .social-links a {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(0, 217, 255, 0.25);
+      border-radius: 50%;
+      background: var(--bg-navy);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .social-links svg {
+      width: 19px;
+      height: 19px;
+      fill: currentColor;
+    }
+
+    .social-links a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 18px rgba(0, 217, 255, 0.35);
+      transform: translateY(-3px);
+    }
+
+    /* ===== RESPONSIVE BREAKPOINTS ===== */
+
+    /* Compact Laptop (1024px - 1366px) */
+    @media (max-width: 1280px) {
+      .portfolio-carousel {
+        max-width: 880px;
+      }
+    }
+
+    /* Tablet & Small Laptop (<= 960px) */
+    @media (max-width: 960px) {
+      .header-inner {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 14px var(--section-px);
+      }
+
+      .main-nav {
+        order: 3;
+        width: 100%;
+        justify-content: flex-start;
+        gap: 8px;
+        padding: 6px 8px;
+        overflow-x: auto;
+        background: rgba(0, 20, 40, 0.65);
+        border: 1px solid rgba(0, 217, 255, 0.16);
+        border-radius: 999px;
+        scrollbar-width: none;
+      }
+
+      .main-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .main-nav a {
+        padding: 7px 13px;
+        font-size: 12px;
+        border-radius: 999px;
+      }
+
+      .main-nav a:first-child {
+        color: var(--accent);
+        background: rgba(0, 217, 255, 0.08);
+      }
+
+      .crypto-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .crypto-coin,
+      .crypto-coin:nth-child(4),
+      .crypto-coin:nth-child(5) {
+        grid-column: span 1;
+      }
+
+      .crypto-coin:nth-child(5) {
+        grid-column: 1 / -1;
+      }
+
+      .portfolio-carousel {
+        padding: 0 54px;
+      }
+    }
+
+    /* Mobile (<= 700px) */
+    @media (max-width: 700px) {
+      .header-inner {
+        padding: 12px 16px;
+        gap: 10px;
+      }
+
+      .brand-avatar {
+        width: 34px;
+        height: 34px;
+      }
+
+      .logo {
+        font-size: 20px;
+      }
+
+      .nav-hire {
+        padding: 8px 14px;
+        font-size: 12px;
+      }
+
+      .main-nav {
+        padding: 6px;
+        gap: 6px;
+      }
+
+      .main-nav a {
+        padding: 7px 12px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 46px 18px 42px;
+      }
+
+      .hero-badge {
+        padding: 7px 13px;
+        font-size: 10px;
+        letter-spacing: 1.3px;
+      }
+
+      .hero h1 {
+        font-size: clamp(32px, 9vw, 42px);
+        line-height: 1.08;
+        letter-spacing: -1.2px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .tech-marquee {
+        margin-top: 34px;
+        padding: 16px 0;
+      }
+
+      .tech-marquee-track {
+        gap: 32px;
+        animation-duration: 22s;
+      }
+
+      .skills-list,
+      .services-grid,
+      .crypto-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .crypto-coin:nth-child(5) {
+        grid-column: span 1;
+      }
+
+      .service-item {
+        min-height: 0;
+        padding: 22px;
+      }
+
+      .service-number {
+        margin-bottom: 20px;
+      }
+
+      .crypto-card-section {
+        padding: 22px 16px;
+      }
+
+      .chart-top {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .portfolio-carousel {
+        padding: 0 8px;
+      }
+
+      .portfolio-slide .work-image {
+        height: 210px;
+      }
+
+      .portfolio-slide .work-content {
+        padding: 20px;
+      }
+
+      .carousel-arrow {
+        top: 105px;
+        width: 38px;
+        height: 38px;
+        font-size: 24px;
+      }
+
+      .carousel-prev {
+        left: 16px;
+      }
+
+      .carousel-next {
+        right: 16px;
+      }
+
+      .guide-item {
+        grid-template-columns: 32px 1fr 34px;
+        gap: 12px;
+        padding: 18px 14px;
+      }
+
+      .guide-item:hover {
+        padding-left: 18px;
+      }
+
+      .guide-arrow {
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .tech-marquee-track {
+        animation: none;
+      }
+      .portfolio-slide,
+      button,
+      a,
+      .card,
+      .skill-item,
+      .service-item,
+      .crypto-coin,
+      .guide-item {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="brand" href="#home">
+      <div class="brand-avatar">
+        <img
+          src="5X1DlH3I%20(1).jpg"
+          alt="DoNjayy"
+          onerror="this.style.display='none'; this.parentElement.textContent='DJ';"
+        >
+      </div>
+      <div class="logo">DoNjayy</div>
+    </a>
+
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#skills">Skills</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#crypto">Crypto</a>
+      <a href="#guides">Guides</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a class="nav-hire" href="mailto:stillj046@gmail.com">
+      Hire Me
+    </a>
+  </div>
+</header>
+
+<main>
+  <div class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-badge">AI • WEB3 • CONTENT • DEVELOPMENT</div>
+
+      <h1>I create, research &amp; build at the intersection of <span>AI and Web3.</span></h1>
+
+      <p>
+        I'm DoNjayy — a content creator, AI researcher, Web3 researcher and developer
+        creating useful digital experiences, content and solutions for the next generation of the internet.
+      </p>
+
+      <div class="buttons">
+        <a class="btn" href="#portfolio">View My Work</a>
+        <a class="btn" href="mailto:stillj046@gmail.com">Let's Work Together</a>
+      </div>
+    </div>
+
+    <div class="tech-marquee" aria-label="Core technologies and tools">
+      <div class="tech-marquee-track">
+        <span>✦ AI</span>
+        <span>◈ WEB3</span>
+        <span>◇ DEFI</span>
+        <span>⬡ SMART CONTRACTS</span>
+        <span>◆ SOLIDITY</span>
+        <span>⚡ VITE</span>
+        <span>◉ GITHUB</span>
+        <span>✦ CHATGPT</span>
+        <span>◇ FIGMA</span>
+        <span>◈ NOTION</span>
+
+        <span aria-hidden="true">✦ AI</span>
+        <span aria-hidden="true">◈ WEB3</span>
+        <span aria-hidden="true">◇ DEFI</span>
+        <span aria-hidden="true">⬡ SMART CONTRACTS</span>
+        <span aria-hidden="true">◆ SOLIDITY</span>
+        <span aria-hidden="true">⚡ VITE</span>
+        <span aria-hidden="true">◉ GITHUB</span>
+        <span aria-hidden="true">✦ CHATGPT</span>
+        <span aria-hidden="true">◇ FIGMA</span>
+        <span aria-hidden="true">◈ NOTION</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="section-inner">
+      <div class="card about-card">
+        <span class="section-label">ABOUT ME</span>
+        <h2>Turning ideas into <span>useful digital experiences.</span></h2>
+
+        <p>
+          I'm DoNjayy, a content creator and builder focused on AI, Web3 and emerging technology.
+          I combine research, writing, visual creativity and web development to turn complex ideas
+          into content and digital experiences people can actually understand and use.
+        </p>
+
+        <p>
+          I'm constantly learning, experimenting and building — with a focus on delivering
+          quality work and creating real value for the people and projects I work with.
+        </p>
+      </div>
+
+      <div class="card skills-card" id="skills">
+        <span class="section-label">WHAT I DO</span>
+        <h2>Skills that turn <span>ideas into reality.</span></h2>
+
+        <div class="skills-list">
+          <div class="skill-item">
+            <strong>Web Development</strong>
+            <p>Building responsive, modern websites and digital experiences.</p>
+          </div>
+
+          <div class="skill-item">
+            <strong>AI Content Writing</strong>
+            <p>Creating clear, engaging content around AI and emerging technology.</p>
+          </div>
+
+          <div class="skill-item">
+            <strong>AI Image Creation</strong>
+            <p>Creating visual concepts and AI-generated imagery for digital content.</p>
+          </div>
+
+          <div class="skill-item">
+            <strong>Crypto &amp; Web3 Research</strong>
+            <p>Researching protocols, markets, DeFi and the evolving Web3 ecosystem.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="section-inner">
+      <div class="section-heading">
+        <span class="section-label">WHAT I OFFER</span>
+        <h2>Services built for<br><span>the digital world.</span></h2>
+        <p>
+          Creative, technical and research-driven services for AI,
+          Web3, DeFi and emerging technology projects.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-item">
+          <div>
+            <span class="service-number">01</span>
+            <h3>AI Content Writing</h3>
+            <p>
+              Clear, engaging and research-backed content for AI,
+              technology and Web3 projects.
+            </p>
+          </div>
+          <span class="service-arrow" aria-hidden="true">↗</span>
+        </div>
+
+        <div class="service-item">
+          <div>
+            <span class="service-number">02</span>
+            <h3>Web Development</h3>
+            <p>
+              Responsive websites and digital experiences designed
+              to look modern, work smoothly and convert visitors.
+            </p>
+          </div>
+          <span class="service-arrow" aria-hidden="true">↗</span>
+        </div>
+
+        <div class="service-item">
+          <div>
+            <span class="service-number">03</span>
+            <h3>AI Image Creation</h3>
+            <p>
+              Creative AI-generated visuals and concepts for
+              branding, social media and digital campaigns.
+            </p>
+          </div>
+          <span class="service-arrow" aria-hidden="true">↗</span>
+        </div>
+
+        <div class="service-item">
+          <div>
+            <span class="service-number">04</span>
+            <h3>Crypto &amp; Web3 Research</h3>
+            <p>
+              Research and analysis covering crypto markets,
+              DeFi protocols, blockchain projects and Web3 trends.
+            </p>
+          </div>
+          <span class="service-arrow" aria-hidden="true">↗</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="crypto">
+    <div class="section-inner">
+      <div class="card crypto-card-section">
+        <div class="crypto-heading">
+          <span>₿ LIVE MARKET</span>
+          <h2>Crypto &amp; Web3</h2>
+          <p>Live crypto prices, market movement and Bitcoin chart.</p>
+        </div>
+
+        <div class="crypto-grid">
+          <div class="crypto-coin btc">
+            <div class="coin-symbol">
+              <img
+                src="https://assets.coingecko.com/coins/images/1/large/bitcoin.png"
+                alt="Bitcoin"
+                onerror="this.style.display='none'; this.parentElement.textContent='BTC';"
+              >
+            </div>
+            <div class="coin-info">
+              <h3>Bitcoin</h3>
+              <p>BTC</p>
+            </div>
+            <div class="coin-price">
+              <strong id="btc-price">Loading...</strong>
+              <span id="btc-change">--</span>
+            </div>
+          </div>
+
+          <div class="crypto-coin eth">
+            <div class="coin-symbol">
+              <img
+                src="https://assets.coingecko.com/coins/images/279/large/ethereum.png"
+                alt="Ethereum"
+                onerror="this.style.display='none'; this.parentElement.textContent='ETH';"
+              >
+            </div>
+            <div class="coin-info">
+              <h3>Ethereum</h3>
+              <p>ETH</p>
+            </div>
+            <div class="coin-price">
+              <strong id="eth-price">Loading...</strong>
+              <span id="eth-change">--</span>
+            </div>
+          </div>
+
+          <div class="crypto-coin sol">
+            <div class="coin-symbol">
+              <img
+                src="https://assets.coingecko.com/coins/images/4128/large/solana.png"
+                alt="Solana"
+                onerror="this.style.display='none'; this.parentElement.textContent='SOL';"
+              >
+            </div>
+            <div class="coin-info">
+              <h3>Solana</h3>
+              <p>SOL</p>
+            </div>
+            <div class="coin-price">
+              <strong id="sol-price">Loading...</strong>
+              <span id="sol-change">--</span>
+            </div>
+          </div>
+
+          <div class="crypto-coin bnb">
+            <div class="coin-symbol">
+              <img
+                src="https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png"
+                alt="BNB"
+                onerror="this.style.display='none'; this.parentElement.textContent='BNB';"
+              >
+            </div>
+            <div class="coin-info">
+              <h3>BNB</h3>
+              <p>BNB</p>
+            </div>
+            <div class="coin-price">
+              <strong id="bnb-price">Loading...</strong>
+              <span id="bnb-change">--</span>
+            </div>
+          </div>
+
+          <div class="crypto-coin xrp">
+            <div class="coin-symbol">
+              <img
+                src="https://assets.coingecko.com/coins/images/44/large/xrp-symbol-white-128.png"
+                alt="XRP"
+                onerror="this.style.display='none'; this.parentElement.textContent='XRP';"
+              >
+            </div>
+            <div class="coin-info">
+              <h3>XRP</h3>
+              <p>XRP</p>
+            </div>
+            <div class="coin-price">
+              <strong id="xrp-price">Loading...</strong>
+              <span id="xrp-change">--</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="crypto-chart">
+          <div class="chart-top">
+            <div>
+              <span>BTC / USD</span>
+              <h3>Bitcoin — 24H</h3>
+            </div>
+            <span class="live-dot">● LIVE</span>
+          </div>
+
+          <div id="btc-chart">
+            Loading chart...
+          </div>
+        </div>
+
+        <p class="crypto-credit">
+          Market data provided by
+          <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">CoinGecko</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="section-inner">
+      <div class="section-heading">
+        <span class="section-label">SELECTED WORK</span>
+        <h2>Work that speaks<br><span>for itself.</span></h2>
+        <p>Real Web3, research, business development and creative work.</p>
+      </div>
+
+      <div class="portfolio-carousel">
+        <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous project">
+          ‹
+        </button>
+
+        <div class="portfolio-track">
+          <!-- AGORA -->
+          <div class="portfolio-slide active">
+            <div class="work-item">
+              <div class="work-image">
+                <img
+                  src="IMG-20261008-WA0005.jpg"
+                  alt="Agora AI and Web3 Agent"
+                  onerror="this.parentElement.classList.add('is-missing');"
+                >
+                <div class="work-image-fallback">
+                  <span>01 • AI + WEB3</span>
+                  <strong>Agora — AI + Web3 Agent</strong>
+                </div>
+              </div>
+
+              <div class="work-content">
+                <span class="work-number">01</span>
+                <h3>Agora — AI + Web3 Agent</h3>
+                <p>
+                  Built and deployed Agora, an AI-powered Web3 agent that brings
+                  AI conversations and on-chain functionality into one experience.
+                  Users can interact with an AI agent, connect their crypto wallet,
+                  explore Web3 tools, view portfolio information and access crypto
+                  swap functionality.
+                </p>
+
+                <div class="work-tags">
+                  <span>AI</span>
+                  <span>WEB3</span>
+                  <span>DEVELOPMENT</span>
+                  <span>DEFI</span>
+                </div>
+
+                <a
+                  href="https://agora-web.stillj046.workers.dev/chat"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="work-link"
+                >
+                  VIEW AGORA →
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- MIDNIGHT -->
+          <div class="portfolio-slide">
+            <div class="work-item">
+              <div class="work-image">
+                <img
+                  src="WA_1791240041321.jpeg"
+                  alt="Midnight Nightforce work preview"
+                  onerror="this.parentElement.classList.add('is-missing');"
+                >
+                <div class="work-image-fallback">
+                  <span>02 • PRIVACY BLOCKCHAIN</span>
+                  <strong>Midnight — Nightforce Ambassador</strong>
+                </div>
+              </div>
+
+              <div class="work-content">
+                <span class="work-number">02</span>
+                <h3>Midnight — Nightforce Ambassador</h3>
+                <p>
+                  Applied to Midnight's Nightforce Ambassador program,
+                  contributing to the growth, education and adoption of
+                  privacy-focused blockchain technology.
+                </p>
+
+                <div class="work-tags">
+                  <span>WEB3</span>
+                  <span>BLOCKCHAIN</span>
+                  <span>COMMUNITY</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VICTUS -->
+          <div class="portfolio-slide">
+            <div class="work-item">
+              <div class="work-image">
+                <img
+                  src="WA_1791240066463.jpeg"
+                  alt="Victus Global business development work preview"
+                  onerror="this.parentElement.classList.add('is-missing');"
+                >
+                <div class="work-image-fallback">
+                  <span>03 • PARTNERSHIPS &amp; GROWTH</span>
+                  <strong>Victus Global — Business Development</strong>
+                </div>
+              </div>
+
+              <div class="work-content">
+                <span class="work-number">03</span>
+                <h3>Victus Global — Business Development</h3>
+                <p>
+                  Selected to move forward for a Senior Business Developer
+                  opportunity focused on partnerships, business development
+                  and growth initiatives.
+                </p>
+
+                <div class="work-tags">
+                  <span>BUSINESS DEVELOPMENT</span>
+                  <span>PARTNERSHIPS</span>
+                  <span>GROWTH</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-arrow carousel-next" type="button" aria-label="Next project">
+          ›
+        </button>
+
+        <div class="carousel-dots" aria-label="Project slides">
+          <button class="carousel-dot active" type="button" aria-label="Show project 1" data-slide="0"></button>
+          <button class="carousel-dot" type="button" aria-label="Show project 2" data-slide="1"></button>
+          <button class="carousel-dot" type="button" aria-label="Show project 3" data-slide="2"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guides">
+    <div class="section-inner">
+      <div class="section-heading">
+        <span class="section-label">KNOWLEDGE &amp; GUIDES</span>
+        <h2>Making complex topics<br><span>easy to understand.</span></h2>
+        <p>
+          Practical guides and research around AI, crypto, Web3 and
+          emerging technology.
+        </p>
+      </div>
+
+      <div class="guides-grid">
+        <article class="guide-item">
+          <span class="guide-number">01</span>
+          <div>
+            <span class="guide-category">CRYPTO</span>
+            <h3>Crypto &amp; Web3 for Beginners</h3>
+            <p>
+              A simple introduction to wallets, blockchain, DeFi,
+              tokens and the fundamentals of Web3.
+            </p>
+          </div>
+          <span class="guide-arrow" aria-hidden="true">↗</span>
+        </article>
+
+        <article class="guide-item">
+          <span class="guide-number">02</span>
+          <div>
+            <span class="guide-category">AI</span>
+            <h3>Getting Started With AI</h3>
+            <p>
+              Practical ways to understand AI tools, prompting,
+              automation and AI-powered creativity.
+            </p>
+          </div>
+          <span class="guide-arrow" aria-hidden="true">↗</span>
+        </article>
+
+        <article class="guide-item">
+          <span class="guide-number">03</span>
+          <div>
+            <span class="guide-category">DEFI</span>
+            <h3>Understanding DeFi</h3>
+            <p>
+              Learn the basics of decentralized finance, liquidity,
+              lending, staking and the opportunities they create.
+            </p>
+          </div>
+          <span class="guide-arrow" aria-hidden="true">↗</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-inner">
+      <div class="contact-card">
+        <span class="section-label">LET'S CONNECT</span>
+        <h2>Have an idea?<br><span>Let's build it.</span></h2>
+        <p>
+          Need a creative mind for your AI, Web3, DeFi or content project?
+          Let's turn the idea into something real.
+        </p>
+        <a class="btn" href="mailto:stillj046@gmail.com">
+          Hire DoNjayy
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="footer-copy">© 2026 DoNjayy — Web3 &amp; AI Creator</p>
+
+  <div class="social-links">
+    <a href="https://x.com/Altjayy_" target="_blank" rel="noopener noreferrer" aria-label="X">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817-5.965 6.817H1.681l7.73-8.835L1.255 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/>
+      </svg>
+    </a>
+
+    <a href="https://t.me/cryptdon80" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21.5 3.5 18.1 20c-.25 1.17-.9 1.46-1.83.91l-5.03-3.71-2.43 2.34c-.27.27-.5.5-1.03.5l.37-5.14 9.36-8.46c.41-.37-.09-.58-.64-.21L5.32 13.1.42 11.57c-1.07-.33-1.09-1.07.22-1.58L19.78 2.7c.88-.33 1.65.21 1.72.8Z"/>
+      </svg>
+    </a>
+
+    <a href="https://discord.com/users/1328806250594697288" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19.54 5.01A16.6 16.6 0 0 0 15.5 3.75l-.49 1.02a15.2 15.2 0 0 0-6.02 0L8.5 3.75a16.6 16.6 0 0 0-4.04 1.26C1.9 8.82 1.21 12.52 1.55 16.17a16.5 16.5 0 0 0 4.96 2.51l1.2-1.63a10.7 10.7 0 0 1-1.89-.91l.46-.35c3.65 1.7 7.6 1.7 11.2 0l.47.35c-.6.36-1.24.67-1.9.91l1.2 1.63a16.5 16.5 0 0 0 4.96-2.51c.4-4.25.68-7.91-2.67-11.16ZM8.63 14.09c-1.1 0-2-.98-2-2.18s.88-2.18 2-2.18 2 .98 2 2.18-.89 2.18-2 2.18Zm6.74 0c-1.11 0-2-.98-2-2.18s.89-2.18 2-2.18 2 .98 2 2.18-.88 2.18-2 2.18Z"/>
+      </svg>
+    </a>
+  </div>
+</footer>
+
+<script>
+  async function loadCryptoPrices() {
+    try {
+      const response = await fetch(
+        "https://api.coinpaprika.com/v1/tickers?quotes=USD"
+      );
+      if (!response.ok) throw new Error("Price request failed");
+
+      const data = await response.json();
+
+      const map = {
+        "btc-bitcoin": ["btc-price", "btc-change"],
+        "eth-ethereum": ["eth-price", "eth-change"],
+        "sol-solana": ["sol-price", "sol-change"],
+        "bnb-binance-coin": ["bnb-price", "bnb-change"],
+        "xrp-xrp": ["xrp-price", "xrp-change"]
+      };
+
+      data.forEach(coin => {
+        const ids = map[coin.id];
+        if (!ids) return;
+
+        const price = document.getElementById(ids[0]);
+        const change = document.getElementById(ids[1]);
+
+        if (price && coin.quotes && coin.quotes.USD) {
+          price.textContent =
+            "$" + Number(coin.quotes.USD.price).toLocaleString(undefined, {
+              maximumFractionDigits: 2
+            });
+        }
+
+        if (change && coin.quotes && coin.quotes.USD) {
+          const percent = Number(coin.quotes.USD.percent_change_24h || 0);
+
+          change.textContent =
+            (percent >= 0 ? "▲ " : "▼ ") +
+            Math.abs(percent).toFixed(2) +
+            "%";
+
+          change.style.color =
+            percent >= 0 ? "#00ff9d" : "#ff4d6d";
+        }
+      });
+    } catch (error) {
+      console.log("Crypto price error:", error);
+    }
+  }
+
+  loadCryptoPrices();
+  setInterval(loadCryptoPrices, 60000);
+
+  async function loadBitcoinChart() {
+    const chart = document.getElementById("btc-chart");
+    if (!chart) return;
+
+    try {
+      const response = await fetch(
+        "https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=1&interval=hourly"
+      );
+      if (!response.ok) throw new Error("Chart request failed");
+
+      const data = await response.json();
+      const prices = Array.isArray(data.prices) ? data.prices.map(item => item[1]) : [];
+      if (prices.length < 2) throw new Error("Insufficient chart points");
+
+      const width = 900;
+      const height = 230;
+      const padding = 20;
+
+      const min = Math.min(...prices);
+      const max = Math.max(...prices);
+
+      const points = prices.map((price, i) => {
+        const x = padding + (i / (prices.length - 1)) * (width - padding * 2);
+        const y =
+          height -
+          padding -
+          ((price - min) / (max - min || 1)) *
+            (height - padding * 2);
+
+        return `${x},${y}`;
+      }).join(" ");
+
+      chart.innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="btcGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#00d9ff" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#00d9ff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <polyline
+            points="${points}"
+            fill="none"
+            stroke="#00d9ff"
+            stroke-width="3"
+            vector-effect="non-scaling-stroke"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+
+          <polyline
+            points="${padding},${height - padding} ${points} ${width - padding},${height - padding}"
+            fill="url(#btcGradient)"
+            stroke="none"
+            opacity="0.5"
+          />
+        </svg>
+      `;
+    } catch (error) {
+      chart.textContent = "Chart temporarily unavailable";
+      console.log("Bitcoin chart error:", error);
+    }
+  }
+
+  loadBitcoinChart();
+  setInterval(loadBitcoinChart, 300000);
+
+  document.addEventListener("click", function(e) {
+    const ripple = document.createElement("span");
+    ripple.className = "ripple";
+    ripple.style.left = e.clientX + "px";
+    ripple.style.top = e.clientY + "px";
+
+    document.body.appendChild(ripple);
+
+    setTimeout(() => {
+      ripple.remove();
+    }, 600);
+  });
+
+  (function initPortfolioCarousel() {
+    const slides = document.querySelectorAll(".portfolio-slide");
+    const dots = document.querySelectorAll(".carousel-dot");
+    const nextButton = document.querySelector(".carousel-next");
+    const prevButton = document.querySelector(".carousel-prev");
+
+    if (!slides.length) return;
+
+    let currentSlide = 0;
+
+    function showSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+
+      slides.forEach((slide, i) => {
+        slide.classList.remove("active", "previous");
+
+        if (i === currentSlide) {
+          slide.classList.add("active");
+        } else if (i === (currentSlide - 1 + slides.length) % slides.length) {
+          slide.classList.add("previous");
+        }
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === currentSlide);
+      });
+    }
+
+    if (nextButton) {
+      nextButton.addEventListener("click", () => showSlide(currentSlide + 1));
+    }
+
+    if (prevButton) {
+      prevButton.addEventListener("click", () => showSlide(currentSlide - 1));
+    }
+
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const idx = Number(dot.dataset.slide || 0);
+        showSlide(idx);
+      });
+    });
+
+    showSlide(currentSlide);
+  })();
+</script>
+
+</body>
+</html>
